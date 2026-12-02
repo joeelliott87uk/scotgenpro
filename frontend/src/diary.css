@@ -1,0 +1,51 @@
+
+textarea {
+  width: 100%;
+  background: #12161d;
+  border: 1px solid #353c49;
+  color: #e0e5ed;
+  border-radius: 5px;
+  padding: 12px;
+  font: inherit;
+  resize: vertical;
+  outline: none;
+}
+
+textarea:focus {
+  border-color: #82aaff;
+}
+
+.sample-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 100;
+}
+
+.sample-modal-content {
+  width: min(900px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+.sample-full {
+  display: block;
+  width: 100%;
+  max-height: 60vh;
+  object-fit: contain;
+  border-radius: 6px;
+  background: #101217;
+}
+
+.sample-card p {
+  overflow-wrap: anywhere;
+}
+
+.sample-card img:hover {
+  opacity: 0.9;
+}

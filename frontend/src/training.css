@@ -1,0 +1,79 @@
+
+.content > div:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+fieldset {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-width: 0;
+}
+
+fieldset:disabled {
+  opacity: 0.65;
+}
+
+.notice {
+  padding: 18px 22px;
+  background: #202733;
+  border: 1px solid #39485e;
+  border-radius: 7px;
+}
+
+.notice strong {
+  color: #b0c6e8;
+  font-size: 13px;
+}
+
+.notice p {
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+.error-panel {
+  background: #302125;
+  border: 1px solid #694049;
+  color: #e7a4ad;
+  padding: 16px;
+  border-radius: 7px;
+  font-size: 13px;
+}
+
+.danger {
+  background: #42282f;
+  color: #e8a6af;
+  border: 1px solid #74434e;
+  border-radius: 5px;
+  padding: 11px 16px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.danger:hover:not(:disabled) {
+  background: #58333c;
+}
+
+.live-console {
+  max-height: 340px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+
+.chart-legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 10px;
+  font-size: 12px;
+}
+
+.detail-row strong {
+  overflow-wrap: anywhere;
+  text-align: right;
+}

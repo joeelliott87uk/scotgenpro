@@ -9,3 +9,10 @@ storage/*/
 *.pt
 *.pth
 *.safetensors
+
+storage/runs/
+*.pt
+*.pth
+*.safetensors
+*.jsonl
+*.log
