@@ -1,0 +1,12 @@
+# ScotGen-L: about 2.1B parameters. Same design as S, for when S runs out of capacity.
+hidden_size: 2048
+num_heads: 32
+# Made to go on to video (HighlandGen starts from these weights). Positions cannot be changed once training has
+# begun, so both choices are made here, before the first wave:
+#   - the index axis is the time axis. It gets 16 of the 64 (eight frequencies, as HunyuanVideo and Flux give
+#     theirs), enough to tell hundreds of frames apart; row and column keep 24 each.
+#   - references sit below zero on that axis, so frames 0, 1, 2, ... never share a place with one.
+rope_axes: [16, 24, 24]     # index (time), row, column
+time_axis: true
+depth_dual: 8
+depth_single: 24

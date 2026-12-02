@@ -1,0 +1,32 @@
+# NVIDIA H100 80 GB with ScotGen-L (2.1B parameters). NOT YET MEASURED.
+#
+# Use this with "Test the card" on an H100 and Model size "scotgen l" before any
+# real training; the test's table says what actually fits and how long a step takes.
+#
+# Why L needs its own settings: its weights, gradients, both AdamW moments and the
+# averaged copy are five copies of 2.1B numbers, about 43 GB, before any photo is
+# loaded. That leaves about 37 GB of the card for the work of a step, where the
+# settings estimated for ScotGen-S (h100.yaml) assume about 68 GB.
+# These are chosen to be safe first: every block is checkpointed (slower, far less
+# memory) and batches are small. Loosen them from the measurement.
+device: cuda
+card_gb: 80                    # written for an 80 GB card; a bigger one starts with bigger batches to use its room
+optimizer_device: gpu
+precision: bf16
+gradient_checkpointing: true   # always on, whatever the view size
+attention_chunk_train: 0
+attention_chunk_inference: 0
+batch_tokens: 8192             # pictures, captions and references together
+
+# XXS is the 512 px size. It has no share of the usual mix: it is used when a run is set to 512 px at most.
+crop_tiers: {XXS: 32, XS: 64, S: 128, M: 192, L: 256}
+crop_mix:   {XXS: 0.0, XS: 0.35, S: 0.40, M: 0.15, L: 0.10}
+
+accumulation_steps: 8
+# A big view fills the card with one photo, so without this a step of big views learns from eight photos.
+photos_per_step: 48
+# The first steps of a run lean to small whole pictures, then move to the mix above.
+small_first_steps: 400
+warmup_steps: 50
+stable_steps: 1200
+decay_steps: 250

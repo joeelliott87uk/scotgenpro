@@ -1,0 +1,18 @@
+# NVIDIA H100 80 GB (also a starting point for H200). Confirm with measure.
+device: cuda
+card_gb: 80                    # written for an 80 GB card; a bigger one starts with bigger batches to use its room
+optimizer_device: gpu
+precision: bf16
+gradient_checkpointing: false
+attention_chunk_train: 0
+attention_chunk_inference: 0
+batch_tokens: 24576            # S x6, M x2, L x1 (estimated from the A40 measurement)
+
+# XXS is the 512 px size. It has no share of the usual mix: it is used when a run is set to 512 px at most.
+crop_tiers: {XXS: 32, XS: 64, S: 128, M: 192, L: 256}
+crop_mix:   {XXS: 0.0, XS: 0.35, S: 0.40, M: 0.15, L: 0.10}
+
+accumulation_steps: 4
+warmup_steps: 50
+stable_steps: 1200
+decay_steps: 250

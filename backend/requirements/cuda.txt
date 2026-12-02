@@ -1,0 +1,4 @@
+# RunPod PyTorch images already include a CUDA build of torch; this only
+# installs it if it is missing.
+-r base.txt
+torch>=2.4

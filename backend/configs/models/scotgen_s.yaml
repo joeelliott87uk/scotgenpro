@@ -1,0 +1,6 @@
+# ScotGen-S: about 0.6B parameters. The starting size, and the model default.
+hidden_size: 1152
+num_heads: 16
+rope_axes: [8, 32, 32]      # index, row, column
+depth_dual: 8
+depth_single: 20

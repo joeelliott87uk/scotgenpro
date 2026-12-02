@@ -1,0 +1,9 @@
+# Extra packages for the frozen codec (KVAE). torch comes from the machine image.
+-r base.txt
+diffusers
+huggingface-hub
+safetensors
+omegaconf
+einops
+numpy
+pillow

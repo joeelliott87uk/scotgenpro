@@ -1,0 +1,26 @@
+# NVIDIA A40 48 GB (44.4 GB usable). Sized from the first measurement on
+# 16 November 2026: about 2.2 GB per 1,000 image tokens, plus about 12 GB for
+# weights, gradients, AdamW and EMA with ScotGen-S. Measure again after changes.
+device: cuda
+optimizer_device: gpu          # AdamW and EMA on the card
+precision: bf16
+gradient_checkpointing: false
+checkpoint_above_tokens: 10240 # full 4K frames (16,384 tokens) trade some speed for memory
+attention_chunk_train: 0       # no chunking needed
+attention_chunk_inference: 0
+batch_tokens: 10240            # tokens per micro-batch, pictures and captions together:
+                               # roughly XS x8, S x2, M x1, L x1 with real captions
+
+# Latent crop sizes. The codec (KVAE-3D) shrinks 16x and the model reads 2 x 2
+# latent pixels per token, so one token is still 32 x 32 image pixels: 128 = a 2048 px view
+# (4,096 tokens) and 256 = a full 4K frame (16,384 tokens).
+# XS (64 = a 1024 px view, 1,024 tokens) is cheap and shows whole pictures, which is
+# where composition is learned. With real photos a tier no photo can fill is dropped.
+# XXS is the 512 px size. It has no share of the usual mix: it is used when a run is set to 512 px at most.
+crop_tiers: {XXS: 32, XS: 64, S: 128, M: 192, L: 256}
+crop_mix:   {XXS: 0.0, XS: 0.35, S: 0.40, M: 0.15, L: 0.10}
+
+accumulation_steps: 8
+warmup_steps: 50
+stable_steps: 1200
+decay_steps: 250

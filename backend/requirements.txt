@@ -1,0 +1,6 @@
+-r requirements/base.txt
+torch>=2.4
+fastapi
+uvicorn
+numpy
+pillow

@@ -1,0 +1,6 @@
+# Extra packages for photo preparation: the codec plus the captioner, text encoder and DINOv2.
+# torchvision is deliberately not listed: installing it here could replace the machine's own
+# torch build. The RunPod image already carries a matching one.
+-r codec.txt
+transformers>=4.51
+accelerate
