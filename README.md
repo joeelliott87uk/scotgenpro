@@ -15,6 +15,24 @@ Originally developed within Luvio Studio, ScotGen is being adapted
 into an independent platform for machine learning experimentation
 and architecture research.
 
+## Research and workspace gallery
+
+Screenshots documenting the ScotGen project and its research interfaces. The original engine is used within Luvio Studio; the standalone workspace is a separate integration under development.
+
+![ScotGen project screenshot 1](docs/screenshots/Screenshot%202026-12-02%20173534.png)
+
+![ScotGen project screenshot 2](docs/screenshots/Screenshot%202026-12-02%20173542.png)
+
+![ScotGen project screenshot 3](docs/screenshots/Screenshot%202026-12-02%20173551.png)
+
+![ScotGen project screenshot 4](docs/screenshots/Screenshot%202026-12-02%20173559.png)
+
+![ScotGen project screenshot 5](docs/screenshots/Screenshot%202026-12-02%20173613.png)
+
+![ScotGen project screenshot 6](docs/screenshots/Screenshot%202026-12-02%20173753.png)
+
+![ScotGen project screenshot 7](docs/screenshots/Screenshot%202026-12-02%20173830.png)
+
 ## Project objectives
 
 - Develop and investigate custom generative model architectures.
