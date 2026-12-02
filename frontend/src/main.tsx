@@ -7,6 +7,7 @@ import App from './App';
 import './styles.css';
 import './training.css';
 import './diary.css';
+import './inference.css';
 
 ReactDOM.createRoot(
   document.getElementById('root')!

@@ -6,6 +6,7 @@ from fastapi import FastAPI, HTTPException
 
 from training_service import TrainingRequest, training
 from diary_service import router as diary_router
+from inference_service import router as inference_router
 
 app = FastAPI(
     title="ScotGen Pro",
@@ -14,6 +15,7 @@ app = FastAPI(
 )
 
 app.include_router(diary_router)
+app.include_router(inference_router)
 
 BASE_DIR = Path(__file__).resolve().parent
 CONFIG_DIR = BASE_DIR / "configs"

@@ -1,4 +1,4 @@
-
+﻿
 import React, { useEffect, useState } from 'react';
 
 import {
@@ -16,14 +16,16 @@ import {
 import Training from './Training';
 import LossChart from './LossChart';
 import Diary from './Diary';
+import Inference from './Inference';
 
-type Page = 'Overview' | 'Dataset' | 'Training' | 'Training diary';
+type Page = 'Overview' | 'Dataset' | 'Training' | 'Training diary' | 'Inference';
 
 const pages: Page[] = [
   'Overview',
   'Dataset',
   'Training',
   'Training diary',
+  'Inference',
 ];
 
 function App() {
@@ -80,7 +82,7 @@ function App() {
           <div className="sidebar-footer">
             <strong>ScotGen Pro</strong>
             <span>Experimental image model</span>
-            <span>Research edition · v0.1</span>
+            <span>Research edition Â· v0.1</span>
           </div>
         </aside>
 
@@ -99,6 +101,9 @@ function App() {
 
           <div hidden={page !== 'Training diary'}>
             <Diary />
+          </div>
+          <div hidden={page !== 'Inference'}>
+            <Inference />
           </div>
         </main>
       </div>
@@ -148,7 +153,7 @@ function EmptyState({
 }) {
   return (
     <div className="empty-state">
-      <div className="empty-symbol">◇</div>
+      <div className="empty-symbol">â—‡</div>
       <strong>{title}</strong>
       <p>{description}</p>
     </div>
@@ -242,7 +247,7 @@ function Overview() {
         <div className="metrics-grid">
           <Metric
             label="Architecture"
-            value={model?.architecture ?? '—'}
+            value={model?.architecture ?? 'â€”'}
             detail="Hybrid transformer"
           />
 
@@ -251,7 +256,7 @@ function Overview() {
             value={
               model
                 ? formatParameters(model.estimated_parameters)
-                : '—'
+                : 'â€”'
             }
             detail="Estimated model capacity"
           />
@@ -259,14 +264,14 @@ function Overview() {
           <Metric
             label="Hidden size"
             value={
-              config?.hidden_size?.toLocaleString() ?? '—'
+              config?.hidden_size?.toLocaleString() ?? 'â€”'
             }
             detail="Transformer dimension"
           />
 
           <Metric
             label="Attention heads"
-            value={`${config?.num_heads ?? '—'}`}
+            value={`${config?.num_heads ?? 'â€”'}`}
             detail="Multi-head attention"
           />
         </div>
@@ -291,13 +296,13 @@ function Overview() {
           >
             <Metric
               label="Current step"
-              value={status?.step?.toLocaleString() ?? '—'}
+              value={status?.step?.toLocaleString() ?? 'â€”'}
               detail="Latest training session"
             />
 
             <Metric
               label="Flow loss"
-              value={status?.loss?.toFixed(4) ?? '—'}
+              value={status?.loss?.toFixed(4) ?? 'â€”'}
               detail="Latest training session"
             />
           </div>
@@ -314,19 +319,19 @@ function Overview() {
               <div>Text conditioning</div>
             </div>
 
-            <div className="arrow">↓</div>
+            <div className="arrow">â†“</div>
 
             <div className="architecture-block">
-              {config?.depth_dual ?? '—'} dual-stream blocks
+              {config?.depth_dual ?? 'â€”'} dual-stream blocks
             </div>
 
-            <div className="arrow">↓</div>
+            <div className="arrow">â†“</div>
 
             <div className="architecture-block">
-              {config?.depth_single ?? '—'} single-stream blocks
+              {config?.depth_single ?? 'â€”'} single-stream blocks
             </div>
 
-            <div className="arrow">↓</div>
+            <div className="arrow">â†“</div>
 
             <div className="architecture-block">
               Latent prediction
@@ -339,7 +344,7 @@ function Overview() {
             <strong>
               {config
                 ? config.depth_dual + config.depth_single
-                : '—'}
+                : 'â€”'}
             </strong>
           </div>
 
@@ -604,7 +609,7 @@ function Dataset() {
         <h2>Inspect source files</h2>
 
         <label className="upload-area">
-          <span className="empty-symbol">＋</span>
+          <span className="empty-symbol">ï¼‹</span>
 
           <strong>Select image and caption files</strong>
 
@@ -681,3 +686,4 @@ function Dataset() {
 }
 
 export default App;
+
