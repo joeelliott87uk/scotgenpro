@@ -79,22 +79,26 @@ Parameter counts are approximate.
 
 ## Architecture overview
 
-```mermaid
-flowchart TD
-    A[Text prompt] --> B[Qwen text encoder]
-    C[Training image] --> D[KVAE encoder]
-    D --> E[Latent representation]
-    E --> F[Flow matching]
-    B --> G[Dual-stream transformer blocks]
-    F --> G
-    G --> H[Single-stream transformer blocks]
-    H --> I[Velocity prediction]
-    I --> J[Training objective]
-    K[DINOv2 features] --> L[Representation alignment]
-    H --> L
-    L --> J
-    J --> M[AdamW optimiser]
-    M --> N[Model checkpoints]
+```text
+Text prompt -> Qwen text encoder --------------------+
+                                                     v
+Training image -> KVAE encoder -> Latents -> Flow matching
+                                                     |
+                                                     v
+                                      Dual-stream transformer blocks
+                                                     |
+                                      Single-stream transformer blocks
+                                          |                     |
+                                          v                     v
+                                  Velocity prediction    REPA alignment
+                                          |                     ^
+                                          |              DINOv2 features
+                                          v                     |
+                                      Training objective <-----+
+                                          |
+                                     AdamW optimiser
+                                          |
+                                     Model checkpoints
 ```
 
 ## Research workspace
@@ -163,17 +167,19 @@ to the original ScotGen sampling functions.
 
 ## Inference pipeline
 
-```mermaid
-flowchart LR
-    A[Prompt] --> B[Qwen encoder]
-    C[Seed] --> D[Initial noise]
-    B --> E[ScotGen transformer]
-    D --> E
-    F[Trained checkpoint] --> E
-    E --> G[Rectified-flow sampling]
-    G --> H[Latent denormalisation]
-    H --> I[KVAE decoder]
-    I --> J[Generated image]
+```text
+Prompt -> Qwen encoder ----+
+                           |
+Seed -> Initial noise -----+--> ScotGen transformer
+                           |          |
+Trained checkpoint --------+          v
+                              Rectified-flow sampling
+                                      |
+                              Latent denormalisation
+                                      |
+                                 KVAE decoder
+                                      |
+                                Generated image
 ```
 
 ## Engineering approach
@@ -216,19 +222,19 @@ visual research, allowing both to be investigated independently.
 
 ## Application architecture
 
-```mermaid
-flowchart TD
-    A[React and TypeScript workspace] --> B[FastAPI REST API]
-    B --> C[Training service]
-    B --> D[Inference service]
-    B --> E[Training diary service]
-    C --> F[Training worker]
-    F --> G[ScotGen PyTorch engine]
-    D --> G
-    G --> H[Model checkpoints]
-    G --> I[Training metrics]
-    E --> J[Research sample storage]
-    D --> K[Generated images]
+```text
+React / TypeScript workspace
+            |
+       FastAPI REST API
+            |
+            +-- Training service -> Training worker --+
+            |                                         |
+            +-- Inference service --------------------+--> ScotGen PyTorch engine
+            |                                         |      |-- Model checkpoints
+            |                                         |      +-- Training metrics
+            |                                         +--> Generated images
+            |
+            +-- Training diary service -> Research sample storage
 ```
 
 ## Technology stack
